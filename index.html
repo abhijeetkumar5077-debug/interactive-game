@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock · Paper · Scissors — Duel Arena</title>
+
+  <!-- Registered email: abhijeetkumar5077@gmail.com -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Orbitron:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient glowing background, purely decorative -->
+  <div class="bg-glow"></div>
+
+  <main class="console">
+
+    <header class="console__header">
+      <p class="eyebrow">Best of Endless</p>
+      <h1 class="title">Rock <span class="dot">·</span> Paper <span class="dot">·</span> Scissors</h1>
+    </header>
+
+    <!-- Scoreboard: shows the running game state -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-panel score-panel--you">
+        <span class="score-label">You</span>
+        <span class="score-value" id="playerScore">0</span>
+      </div>
+      <div class="score-panel score-panel--ties">
+        <span class="score-label">Ties</span>
+        <span class="score-value" id="tieScore">0</span>
+      </div>
+      <div class="score-panel score-panel--cpu">
+        <span class="score-label">CPU</span>
+        <span class="score-value" id="computerScore">0</span>
+      </div>
+    </section>
+
+    <!-- The duel arena: player icon vs computer icon -->
+    <section class="arena">
+      <div class="fighter fighter--you">
+        <span class="fighter__icon" id="playerIcon">❔</span>
+        <span class="fighter__name">You</span>
+      </div>
+      <span class="vs">VS</span>
+      <div class="fighter fighter--cpu">
+        <span class="fighter__icon" id="computerIcon">❔</span>
+        <span class="fighter__name">CPU</span>
+      </div>
+    </section>
+
+    <!-- Live status message, announced to screen readers too -->
+    <p class="result-message" id="resultMessage" role="status" aria-live="polite">Make your move</p>
+
+    <!-- The three choice buttons -->
+    <section class="choices" aria-label="Choose rock, paper or scissors">
+      <button class="choice-btn choice-btn--rock" data-choice="rock" type="button">
+        <span class="choice-icon">🪨</span>
+        <span class="choice-label">Rock</span>
+      </button>
+      <button class="choice-btn choice-btn--paper" data-choice="paper" type="button">
+        <span class="choice-icon">📄</span>
+        <span class="choice-label">Paper</span>
+      </button>
+      <button class="choice-btn choice-btn--scissors" data-choice="scissors" type="button">
+        <span class="choice-icon">✂️</span>
+        <span class="choice-label">Scissors</span>
+      </button>
+    </section>
+
+    <div class="round-info">
+      <span id="roundCounter">Round 0</span>
+      <button class="reset-btn" id="resetBtn" type="button">Reset Match</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
